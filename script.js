@@ -7,6 +7,11 @@ let allCountries = [];
 function displayCountries(countries) {
   countriesContainer.innerHTML = "";
 
+  if (countries.length === 0) {
+    countriesContainer.textContent = "No countries found.";
+    return;
+  }
+
   countries.forEach((country) => {
     const article = document.createElement("article");
     const link = document.createElement("a");
@@ -53,3 +58,22 @@ async function getCountries() {
 }
 
 getCountries();
+
+const searchInput = document.getElementById("search");
+const regionFilter = document.getElementById("filter");
+
+function applyFilters() {
+  const searchText = searchInput.value.trim().toLowerCase();
+  const region = regionFilter.value;
+
+  const filtered = allCountries.filter((country) => {
+    const matchesName = country.name.toLowerCase().includes(searchText);
+    const matchesRegion = region === "" || country.region === region;
+    return matchesName && matchesRegion;
+  });
+
+  displayCountries(filtered);
+}
+
+searchInput.addEventListener("input", applyFilters);
+regionFilter.addEventListener("change", applyFilters);
