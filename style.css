@@ -21,10 +21,25 @@ h1 {
 }
 
 .button {
-  background-color: hsl(0, 0%, 100%);
-  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
   border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: hsl(200, 15%, 8%);
   cursor: pointer;
+}
+
+.button img {
+  width: 16px;
+}
+
+.button:hover {
+  text-decoration: underline;
 }
 
 main {
@@ -80,4 +95,51 @@ article ul {
 
 article li {
   margin-bottom: 6px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.search-box {
+  position: relative;
+  flex: 1 1 300px;
+  max-width: 480px;
+}
+
+.search-box img {
+  position: absolute;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+}
+
+.search-box input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 16px 16px 56px;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 0 0 8px hsl(0 0% 0% / 0.1);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.search-box input::placeholder {
+  color: hsl(0, 0%, 52%);
+}
+
+select {
+  padding: 16px;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 0 0 8px hsl(0 0% 0% / 0.1);
+  background-color: hsl(0, 0%, 100%);
+  font-family: inherit;
+  font-size: 14px;
 }
