@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./style.css">
     <script src="./script.js" defer></script>
     <title>Countries</title>
@@ -10,10 +13,11 @@
 <body>
     <header>
         <h1> Where in the world?</h1>
-        <button> <img src="./images/moon.svg" alt="">Dark Mode</button>
+        <button class="button"> <img src="./images/moon.svg" alt="">Dark Mode</button>
     </header>
+
     <main>
-        <div>
+        <div class="controls">
             <input aria-label="Search for a country" id="search" type="search" placeholder="Search for a country...">
             <img src="./images/search-outline.svg" alt="">
 
